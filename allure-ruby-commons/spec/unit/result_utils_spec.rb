@@ -64,6 +64,20 @@ describe Allure::ResultUtils do
     expect(utils.issue_link("issue", "http://jira.com/123", "{}")).to eq(Allure::Link.new("issue", "issue", "http://jira.com/123"))
   end
 
+  it "returns tms link with every placeholder replaced" do
+    pattern = "http://jira.com/browse/{}?selected={}"
+    expect(utils.tms_link("tms", "QA-123", pattern)).to eq(Allure::Link.new("tms", "QA-123", "http://jira.com/browse/QA-123?selected=QA-123"))
+  end
+
+  it "returns issue link with every placeholder replaced" do
+    pattern = "http://jira.com/browse/{}?selected={}"
+    expect(utils.issue_link("issue", "BUG-123", pattern)).to eq(Allure::Link.new("issue", "BUG-123", "http://jira.com/browse/BUG-123?selected=BUG-123"))
+  end
+
+  it "returns link with no placeholders unchanged" do
+    expect(utils.tms_link("tms", "123", "http://jira.com/browse")).to eq(Allure::Link.new("tms", "123", "http://jira.com/browse"))
+  end
+
   describe ".full_name" do
     it "combines the normalized relative file and test name" do
       paths = [
