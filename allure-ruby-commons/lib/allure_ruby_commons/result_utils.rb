@@ -231,11 +231,13 @@ module Allure
 
       # Construct url from pattern
       #
+      # Every `{}` placeholder in the pattern is replaced with the value.
+      #
       # @param [String] value
       # @param [String] link_pattern
       # @return [String]
       def url(value, link_pattern)
-        link_pattern.sub("{}", value)
+        link_pattern.gsub("{}") { value }
       end
     end
   end
