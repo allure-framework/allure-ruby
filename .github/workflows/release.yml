@@ -35,7 +35,6 @@ jobs:
       - name: Set up Ruby 4.0
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "4.0"
           bundler-cache: true
       - name: Update version
         run: |
