@@ -41,7 +41,8 @@ jobs:
         ruby: ["3.4", "4.0", "4.1"]
         oj: [false, true]
     env:
-      ALLURE_TEST_DUMP_NAME: allure-results-test-ruby-${{ matrix.ruby }}-oj-${{ matrix.oj }}
+      DUMP_NAME: allure-results-test-ruby-${{ matrix.ruby }}-oj-${{ matrix.oj }}
+      WITH_OJ_GEM: ${{ matrix.oj }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -50,26 +51,23 @@ jobs:
           node-version: "26.x"
       - name: Set up Ruby ${{ matrix.ruby }}
         uses: ruby/setup-ruby@v1
-        env:
-          WITH_OJ_GEM: ${{ matrix.oj }}
         with:
           ruby-version: ${{ matrix.ruby }}
           bundler-cache: true
       - name: Test
         env:
-          WITH_OJ_GEM: ${{ matrix.oj }}
           RUBY_VERSION: ${{ matrix.ruby }}
         run: |
           npx -y allure@3 run \
             --config ./.allurerc.yml \
             --environment="ruby-${RUBY_VERSION//./-}-oj-${WITH_OJ_GEM}" \
-            --dump="${ALLURE_TEST_DUMP_NAME}" \
+            --dump="${DUMP_NAME}" \
             -- bundle exec rake test
       - name: Upload report
         uses: actions/upload-artifact@v7
         with:
-          name: ${{ env.ALLURE_TEST_DUMP_NAME }}
-          path: ./${{ env.ALLURE_TEST_DUMP_NAME }}.zip
+          name: ${{ env.DUMP_NAME }}
+          path: ./${{ env.DUMP_NAME }}.zip
           retention-days: 1
 
   report:
